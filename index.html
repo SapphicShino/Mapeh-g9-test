@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 MAPEH Ultimate Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f8f9fa; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; padding: 20px; }
+        .container { background: white; width: 100%; max-width: 800px; padding: 40px; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #2d3436; margin-bottom: 10px; }
+        .subtitle { color: #636e72; margin-bottom: 30px; font-size: 16px; font-weight: 600; }
+        .btn-start, .btn-restart, .btn-next { background-color: #6c5ce7; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3); margin-top: 20px; }
+        .btn-start:hover, .btn-restart:hover, .btn-next:hover { transform: translateY(-3px); background-color: #5b4bc4; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .choice-btn { padding: 20px 15px; border: none; border-radius: 15px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.2s, opacity 0.2s; color: white; display: flex; align-items: center; justify-content: center; min-height: 100px; }
+        .choice-btn:hover { transform: scale(1.03); }
+        .choice-btn:active { transform: scale(0.98); }
+        .color-0 { background-color: #ff7675; } 
+        .color-1 { background-color: #74b9ff; } 
+        .color-2 { background-color: #fdcb6e; color: #2d3436; } 
+        .color-3 { background-color: #55efc4; color: #2d3436; } 
+        .hidden { display: none !important; }
+        #question-text { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: #2d3436; line-height: 1.4; }
+        
+        /* Feedback Box Styling */
+        .feedback-box { margin-top: 25px; padding: 20px; border-radius: 12px; text-align: left; animation: fadeIn 0.4s ease-in-out; }
+        .feedback-wrong { background-color: #ffebee; border-left: 5px solid #ff7675; color: #d63031; }
+        .feedback-correct { background-color: #e8f8f5; border-left: 5px solid #55efc4; color: #00b894; }
+        .feedback-title { font-weight: bold; font-size: 18px; margin-bottom: 8px; }
+        .feedback-expl { font-weight: normal; font-size: 15px; margin-top: 10px; color: #2d3436; }
+        
+        /* Summary Box */
+        .summary-box { background-color: #f1f2f6; padding: 25px; border-radius: 15px; text-align: left; margin-top: 20px; height: 300px; overflow-y: auto; font-size: 14px; line-height: 1.6; border: 2px solid #dfe4ea; }
+        .summary-box h3 { color: #6c5ce7; margin-bottom: 10px; margin-top: 15px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .choice-btn { min-height: 80px; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="start-screen">
+            <h1>Ultimate MAPEH Mastery Exam</h1>
+            <p class="subtitle">50 Questions: Arts, Culture, & Technology</p>
+            <button class="btn-start" onclick="startQuiz()">Start Exam</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div id="progress" class="subtitle">Question 1 of 50</div>
+            <h2 id="question-text">Question goes here?</h2>
+            
+            <div class="grid" id="choices-grid">
+                <button class="choice-btn color-0" onclick="selectAnswer(0)"></button>
+                <button class="choice-btn color-1" onclick="selectAnswer(1)"></button>
+                <button class="choice-btn color-2" onclick="selectAnswer(2)"></button>
+                <button class="choice-btn color-3" onclick="selectAnswer(3)"></button>
+            </div>
+
+            <div id="feedback-area" class="hidden">
+                <div id="feedback-box" class="feedback-box">
+                    <div id="feedback-title" class="feedback-title">Status</div>
+                    <div id="feedback-text" style="font-weight: bold;"></div>
+                    <div id="feedback-expl" class="feedback-expl">Explanation goes here.</div>
+                </div>
+                <button class="btn-next" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="hidden">
+            <h1>Exam Complete! ✨</h1>
+            <p id="final-score" class="subtitle" style="font-size: 24px; color: #2d3436; margin: 10px 0;"></p>
+            
+            <div class="summary-box">
+                <h2>📚 Overall Course Summary & Explanation</h2>
+                <p>Great job finishing all 50 questions! Here is the master breakdown of everything you just learned:</p>
+                
+                <h3>🌍 Part 1: Global Concepts & Environmental Art</h3>
+                <p>Contemporary art acts as a mirror to our rapidly changing world. Because of the internet, artists globally mix ideas, blurring the lines between traditional and modern styles. A massive focus today is <strong>sustainability</strong>. Artists use biodegradable materials (like coffee dyes) to advocate for the planet. Locally, Filipino artists use <strong>upcycling</strong>—turning discarded trash like rubber slippers into masterpieces. This creates a circular economy and directly addresses local pollution issues.</p>
+
+                <h3>🎭 Part 2: Cultural Fusion & Performing Arts</h3>
+                <p>Globalization means we are exposed to foreign media constantly. Local artists adapt international styles (like Japanese Anime) but use them to draw <strong>local folklore and myths</strong>. In performing arts, choreographers use <strong>Contemporary Dance Fusion</strong>, merging ancestral tribal movements with modern hip-hop to preserve heritage while staying globally competitive. Multimedia theater does the same, updating oral storytelling and <strong>spoken word</strong> with live video projections to engage younger audiences.</p>
+
+                <h3>💻 Part 3: Technology Taking Over</h3>
+                <p>Technology has democratized art. <strong>DAWs (Digital Audio Workstations)</strong> allow anyone to produce global pop hits from their bedroom without expensive studios. P-Pop uses these global standards but keeps local Filipino themes. Furthermore, art is no longer just for looking at—it is <strong>immersive</strong>. Installation art requires viewer participation. Finally, <strong>Virtual Reality (VR)</strong> creates 3D global galleries you can visit from home, while <strong>Augmented Reality (AR)</strong> uses your phone camera to place digital art directly into your physical space.</p>
+            </div>
+
+            <button class="btn-restart" onclick="restartQuiz()">Retake Exam</button>
+        </div>
+    </div>
+
+    <script>
+        // Compact 50 Question Array
+        const q = [
+            { q: "How does contemporary art act in our modern world?", c: ["Follows ancient rules", "Acts like a mirror reflecting global changes", "Ignores modern technology", "Focuses only on local traditions"], a: 1, e: "As politics, societies, and climates change, art changes too. It acts as a dynamic reflection of what is currently happening globally." },
+            { q: "What does blurring the boundaries between traditional and modern styles mean?", c: ["Forcing artists to choose one style", "Destroying old paintings", "Mixing elements like oil painting with digital tools", "Banning technology in art"], a: 2, e: "Artists today no longer stick to just one style; they seamlessly blend old methods with new ones to create hybrid art." },
+            { q: "How does technology drive artistic evolution?", c: ["It limits creativity", "It only helps musicians", "It provides brand-new mediums and ways to create", "It forces art to be black and white"], a: 2, e: "Every time tech advances (like smartphones, VR, or AI), art evolves alongside it, finding new ways to express ideas." },
+            { q: "What is the result of global connectivity on cultural exchange?", c: ["Artists are isolated", "A giant global mixing pot of ideas is created", "Local folklore is forgotten", "Internet restrictions stop art"], a: 1, e: "Thanks to the internet, an artist in the Philippines can instantly share ideas with an artist in France, creating massive global inspiration." },
+            { q: "Why are contemporary artists shifting toward eco-friendly materials?", c: ["They are cheaper", "To promote ecological advocacy and save the planet", "Traditional materials don't exist anymore", "To make art heavier"], a: 1, e: "Artists are moving away from toxic materials to spread awareness about saving the earth and stopping pollution." },
+            { q: "Which of these is an example of an eco-friendly art material?", c: ["Chemical acrylics", "Toxic solvents", "Natural dyes from plants and coffee", "Non-recyclable plastics"], a: 2, e: "Eco-friendly artists use biodegradable items like natural dyes, soy-based inks, and handmade recycled paper." },
+            { q: "What is 'ecological advocacy' in art?", c: ["Selling art for profit", "Using art to fight for causes like anti-pollution", "Painting only trees", "Ignoring climate change"], a: 1, e: "Advocacy means fighting for a cause. Ecological advocacy uses masterpieces to make strong statements about environmental issues." },
+            { q: "What is upcycling in local visual arts?", c: ["Throwing away supplies", "Transforming discarded trash into valuable masterpieces", "Recycling paper at a plant", "Buying expensive materials"], a: 1, e: "Upcycling means taking something useless (like garbage) and elevating it into a valuable piece of fine art." },
+            { q: "If an artist builds a sculpture out of old rubber slippers, they are:", c: ["Creating digital art", "Upcycling found objects", "Traditional oil painting", "Destroying nature"], a: 1, e: "Using discarded rubber slippers (tsinelas) is a perfect example of upcycling found waste to create something new." },
+            { q: "How does upcycling address local environmental issues?", c: ["By hiding trash", "By highlighting specific local pollution problems", "By creating more waste", "By forcing cleanups"], a: 1, e: "A sculpture made from waste gathered from a polluted river directly points out and brings awareness to that specific local issue." },
+            { q: "What is a 'circular economy' in art?", c: ["Circular canvas frames", "Wasting materials", "Ensuring nothing is wasted and old waste becomes raw material", "Selling art locally"], a: 2, e: "A circular economy means resources are reused continuously. Discarded waste becomes the building blocks for new creations." },
+            { q: "Why do local digital artists adapt international animation styles?", c: ["Local styles are banned", "To develop technical skills using popular global formats", "They dislike their culture", "To avoid drawing tablets"], a: 1, e: "They study globally popular styles (like Anime) to improve their skills and make their art appealing to a wider audience." },
+            { q: "How do local artists preserve culture while using global digital styles?", c: ["Drawing foreign characters", "Refusing internet use", "Illustrating local myths and legends using modern tools", "Writing essays"], a: 2, e: "Instead of foreign heroes, they use drawing tablets to illustrate local creatures like the Ibong Adarna, mixing modern tech with local stories." },
+            { q: "How does digital art help locals in the global creative economy?", c: ["They must travel abroad", "They get hired online by international animation companies", "They only sell printed posters", "They are excluded globally"], a: 1, e: "Because their work is digital, an artist in the Philippines can be hired by an American studio without ever leaving home." },
+            { q: "Platforms like ArtStation and Instagram serve what purpose?", c: ["Act as global digital galleries for portfolios", "Used to buy supplies", "Limit who sees art", "Replace art schools"], a: 0, e: "These websites allow local artists to showcase their talent globally, functioning as a worldwide, 24/7 digital art gallery." },
+            { q: "What does redefining traditional dance for the modern stage mean?", c: ["Dancing exactly like 500 years ago", "Modifying folk dances with faster pacing and modern lighting", "Replacing traditions with hip-hop", "Dancing without music"], a: 1, e: "Choreographers update traditional dances by making them faster and using modern stage lights to keep modern audiences entertained." },
+            { q: "Why is 'innovative performance' important for heritage?", c: ["It kills culture", "It introduces ancient dances to youth so the culture survives", "Makes dances too hard", "Ruins the original meaning"], a: 1, e: "By being creative and new, choreographers make ancient traditions cool and relevant for the youth, preserving the heritage." },
+            { q: "What is an example of mixing modern and ancestral beats?", c: ["Acoustic guitar only", "Layering traditional gongs under electronic basslines", "Dancing in silence", "Using only a DJ deck"], a: 1, e: "Choreographers blend sounds, taking ancient beats like ethnic drums and mixing them with modern pop or hip-hop tracks." },
+            { q: "How does Contemporary Dance Fusion differ from traditional dance?", c: ["Focuses heavily on emotional expression and storytelling", "Requires standing still", "Allows only ballet shoes", "Forbids facial expressions"], a: 0, e: "While traditional dances have strict rules, contemporary fusion is highly emotional, focusing on expressing heavy feelings." },
+            { q: "What role do multimedia elements play in modern dance?", c: ["They distract audiences", "They are banned", "They enhance shows using LED screens and live video", "They make shows silent"], a: 2, e: "Modern shows use massive screens displaying digital art and lighting that changes with the dancers' movements to be immersive." },
+            { q: "What is the focus of 'Spoken Word' in modern theater?", c: ["Props and costumes", "Passionate oral storytelling focusing on voice rhythm", "Singing opera", "Silent acting"], a: 1, e: "Spoken word brings theater back to its raw roots, focusing entirely on the power, tone, and emotion of a person speaking poetry aloud." },
+            { q: "How do modern plays appeal to young audiences?", c: ["Being 6 hours long", "Keeping them fast-paced and integrating live video/sound", "Removing lights", "Performing only old scripts"], a: 1, e: "To appeal to teenagers used to quick media, theater now uses fast pacing, projectors for backgrounds, and movie-like sound effects." },
+            { q: "What is a 'poetry slam'?", c: ["A physical fight", "A competition where poets perform original spoken word", "A traditional dance", "A digital painting"], a: 1, e: "Poetry slams are live events where youth perform their original spoken word poetry, often speaking out about social issues." },
+            { q: "What does DAW stand for?", c: ["Digital Audio Workstation", "Direct Art Web", "Dance And Walk", "Digital Analog Wave"], a: 0, e: "A DAW (like FL Studio) is software that lets anyone record, edit, and produce music right from their computer." },
+            { q: "How has technology decentralized music?", c: ["Musicians move to cities", "Requires expensive studios", "Musicians can produce hit songs from their bedrooms", "Impossible to record"], a: 2, e: "You no longer need an expensive studio. Technology has 'decentralized' music by putting tools in the hands of everyday people at home." },
+            { q: "What characterizes modern global pop music?", c: ["Acoustic only", "Mixing synthesizers, computer beats, and catchy melodies", "No microphones", "Acapella only"], a: 1, e: "Modern pop heavily relies on technology, mixing digital beats and electronic soundscapes to create a modern vibe." },
+            { q: "How do artists distribute music globally today?", c: ["Mailing CDs", "Uploading directly to Spotify and YouTube", "Performing in every city", "Handing out tapes"], a: 1, e: "Streaming platforms allow artists to bypass traditional record labels and instantly share their music with the entire world." },
+            { q: "How does cross-border musical collaboration happen?", c: ["Flying to the same studio", "Producers email beats, singers record vocals and send them back", "Using telegrams", "It is not allowed"], a: 1, e: "The internet allows artists on opposite sides of the planet to create a song together seamlessly without ever meeting." },
+            { q: "What is the goal of 'Immersive Media' in art?", c: ["Keep audience away", "Break the barrier between artist and audience so viewers participate", "Make art invisible", "Use only oil paints"], a: 1, e: "Immersive art invites the viewer to step inside, touch, and interact with the artwork, destroying the 'do not touch' museum rule." },
+            { q: "What happens in interactive installation art?", c: ["Viewers buy the art", "Viewers stare quietly", "The art reacts to viewer movement using motion sensors", "Viewers must paint it"], a: 2, e: "Interactive installations rely on the audience. Walking past a wall might trigger a sensor that changes the digital colors on a screen." },
+            { q: "Immersive media favors ______-based art over observation-based art.", c: ["Experience", "Financial", "Boring", "Silent"], a: 0, e: "The modern goal is to give the visitor an unforgettable sensory *experience*, rather than just having them quietly observe a painting." },
+            { q: "What is sensory engagement in modern museums?", c: ["Turning off lights", "Using projectors, surround sound, and scents to engage senses", "Locking art behind glass", "Forbidding speaking"], a: 1, e: "Exhibits use light, sound, and smell to completely engage all your senses and make you feel inside another world." },
+            { q: "What is required to experience a 3D Virtual Reality gallery?", c: ["A smartphone camera", "A paintbrush", "A VR headset", "A plane ticket"], a: 2, e: "VR requires you to put on a headset so you can be visually transported into a completely digital, 3D environment." },
+            { q: "How does Augmented Reality (AR) work in art?", c: ["It puts you in a video game", "It uses a phone camera to overlay digital art onto your physical room", "It paints your walls", "It plays loud music"], a: 1, e: "AR uses your smartphone's camera to project digital 3D sculptures right onto the real physical space in front of you." },
+            { q: "What is 'democratization of art' through tech?", c: ["Voting for artists", "Making world-class art accessible to everyone via digital devices", "Banning art", "Making art very expensive"], a: 1, e: "Democratization means making something available to everyone. VR and AR allow anyone, regardless of wealth, to experience art." },
+            { q: "What defines Modern Philippine Pop (P-Pop)?", c: ["Only using acoustic guitars", "Adopting global production standards but infusing local themes and languages", "Copying K-pop exactly without Tagalog", "Singing only in English"], a: 1, e: "P-Pop groups use world-class, high-quality beats and choreography, but they sing in local dialects and tackle Filipino issues." },
+            { q: "Why do P-Pop groups use global production standards?", c: ["To erase Filipino culture", "To be globally competitive while maintaining local identity", "Because local beats are bad", "To move out of the Philippines"], a: 1, e: "High-quality production allows them to compete internationally, while their Tagalog lyrics ensure they represent their local roots." },
+            { q: "How is social media considered a creative platform?", c: ["It is only for messaging", "Short-form videos like TikToks are considered a new accessible art form", "It bans creativity", "It only shows news"], a: 1, e: "Social media has evolved into a global art gallery where anyone can express themselves through short, creative videos." },
+            { q: "What does social media do for unknown artists?", c: ["Hides their work", "Acts as a launchpad to global fame without needing a record label", "Deletes their videos", "Forces them to pay fees"], a: 1, e: "Platforms like YouTube and TikTok allow local artists to be discovered by millions instantly, launching their careers." },
+            { q: "What is the 'hybridization of cultural identities'?", c: ["Only liking one culture", "The blending of authentic Filipino traits with global styles and foreign media", "Deleting history", "Banning foreign movies"], a: 1, e: "Because we watch foreign media (like Anime or Hollywood), our local art becomes a 'hybrid'—a mix of foreign influence and Filipino heart." },
+            { q: "Why must artists preserve identity in globalization?", c: ["To hate other countries", "To balance modern aesthetics while ensuring Filipino culture is not lost", "To stop using tech", "To copy everyone else"], a: 1, e: "In a globalized world, it's easy to lose your unique culture. Artists must actively preserve our roots while using modern techniques." },
+            { q: "What is a 'Bayanihan' digital painting an example of?", c: ["Stealing art", "Using modern digital aesthetics to preserve traditional Filipino values", "Destroying culture", "VR technology"], a: 1, e: "Drawing a traditional Filipino concept like 'Bayanihan' on a modern iPad is a perfect balance of old values and new tech." },
+            { q: "What does the 'professionalization' of local artists mean?", c: ["Treating art as a serious, globally competitive career, not just a hobby", "Wearing suits to paint", "Never selling art", "Quitting art entirely"], a: 0, e: "For the industry to survive, artists must treat their work professionally, learn new techniques, and advocate for Filipino culture." },
+            { q: "Why must local artists keep learning new high-tech techniques?", c: ["To waste time", "To stay globally competitive and effectively advocate for our culture on the world stage", "To forget how to use pencils", "Because it is required by law"], a: 1, e: "Technology constantly evolves. If local artists don't learn it, they won't be able to share Filipino culture with the global audience." },
+            { q: "What is the main difference between VR and AR?", c: ["They are the same", "VR transports you to a digital world; AR overlays digital items onto the real world", "VR is for music, AR is for painting", "AR requires a heavy headset"], a: 1, e: "VR (Virtual Reality) replaces your reality with a digital one. AR (Augmented Reality) adds digital things to your actual, physical reality." },
+            { q: "Which tool allows musicians to mix sub-bass and synthesizers at home?", c: ["A canvas", "A DAW (Digital Audio Workstation)", "A VR Headset", "A traditional Kulintang"], a: 1, e: "A DAW contains all the digital instruments (synths, bass, drums) needed to produce modern electronic pop music." },
+            { q: "What does 'breaking the barrier between artist and audience' mean?", c: ["Punching a wall", "Stopping the audience from looking", "Allowing the audience to physically interact and participate in the artwork", "Putting the art far away"], a: 2, e: "Traditional art is passive (you just look). Immersive art breaks the barrier by making you an active participant in the piece." },
+            { q: "How do local visual artists support a 'circular economy'?", c: ["By using found objects like plastic caps to build sculptures instead of throwing them away", "By drawing circles", "By buying new paints daily", "By ignoring pollution"], a: 0, e: "By upcycling waste, they keep materials in a 'circular' loop of use, rather than a straight line to the garbage dump." },
+            { q: "What makes traditional theater different from multimedia theater?", c: ["Traditional theater has no actors", "Multimedia theater uses projectors, digital soundscapes, and live video", "Multimedia theater only uses wooden props", "Traditional theater uses VR"], a: 1, e: "Multimedia theater upgrades the traditional stage by incorporating high-tech digital screens and movie-quality sound effects." },
+            { q: "What is the ultimate takeaway of Grade 9 MAPEH Contemporary Arts?", c: ["Art never changes", "Global techniques and modern tech are used to enhance and preserve local Filipino storytelling", "Technology ruined art", "Only traditional art matters"], a: 1, e: "The core lesson is that we use global tools, technology, and trends not to replace our culture, but to elevate and protect our Filipino identity." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const endScreen = document.getElementById('end-screen');
+        const progressText = document.getElementById('progress');
+        const questionText = document.getElementById('question-text');
+        const choicesButtons = document.querySelectorAll('.choice-btn');
+        const choicesGrid = document.getElementById('choices-grid');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const feedbackExpl = document.getElementById('feedback-expl');
+        const finalScoreText = document.getElementById('final-score');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            endScreen.classList.add('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            feedbackArea.classList.add('hidden');
+            choicesGrid.style.pointerEvents = "auto";
+            
+            const currentData = q[currentQuestionIndex];
+            progressText.innerText = `Question ${currentQuestionIndex + 1} of ${q.length}`;
+            questionText.innerText = currentData.q;
+
+            choicesButtons.forEach((btn, index) => {
+                btn.innerText = currentData.c[index];
+                btn.style.opacity = "1";
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            choicesGrid.style.pointerEvents = "none";
+            const currentData = q[currentQuestionIndex];
+            feedbackArea.classList.remove('hidden');
+
+            choicesButtons.forEach((btn, index) => {
+                if (index !== selectedIndex) {
+                    btn.style.opacity = "0.4";
+                }
+            });
+
+            // Detailed Explanation Logic (Always executes)
+            feedbackExpl.innerText = currentData.e;
+
+            if (selectedIndex === currentData.a) {
+                // Right Answer
+                score++;
+                feedbackBox.className = "feedback-box feedback-correct";
+                feedbackTitle.innerText = "✨ Correct!";
+                feedbackText.innerText = "You nailed it.";
+            } else {
+                // Wrong Answer
+                feedbackBox.className = "feedback-box feedback-wrong";
+                feedbackTitle.innerText = "❌ Incorrect";
+                feedbackText.innerText = "The correct answer was: " + currentData.c[currentData.a];
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < q.length) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        function showEndScreen() {
+            quizScreen.classList.add('hidden');
+            endScreen.classList.remove('hidden');
+            finalScoreText.innerText = `Final Score: ${score} / ${q.length}`;
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
